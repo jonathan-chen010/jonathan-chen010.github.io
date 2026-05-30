@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonathan Chen — Data Scientist</title>
+<meta name="description" content="Jonathan Chen — MS Applied Data Science, USC. Distributed systems, recommendation engines, and large-scale machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-2:#EFEBE0;
+    --ink:#1B1A17;
+    --ink-soft:#3A3833;
+    --muted:#6F6A60;
+    --accent:#0E5C54;
+    --accent-deep:#0A413B;
+    --line:#D8D2C4;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* faint plot-grid atmosphere */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;
+    opacity:.28;
+    mask-image:radial-gradient(ellipse 120% 80% at 70% 0%,#000 0%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 120% 80% at 70% 0%,#000 0%,transparent 75%);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:var(--paper);}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(8px);
+    background:color-mix(in srgb,var(--paper) 82%,transparent);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.01em;}
+  .brand span{color:var(--accent);}
+  .navlinks{display:flex;gap:26px;align-items:center;}
+  .navlinks a{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);position:relative;padding:4px 0;transition:color .2s;}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);transition:width .25s ease;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:hover::after{width:100%;}
+  @media(max-width:680px){.navlinks a:not(.cta){display:none;}}
+
+  /* ---------- hero ---------- */
+  header{padding:96px 0 72px;}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:26px;}
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(48px,8.5vw,104px);
+    line-height:.96;
+    letter-spacing:-.025em;
+    margin-bottom:28px;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--accent);}
+  .lede{font-size:clamp(19px,2.4vw,24px);max-width:640px;color:var(--ink-soft);line-height:1.5;}
+  .lede strong{font-weight:600;color:var(--ink);}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;}
+  .pill{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--muted);background:var(--paper);}
+  .hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+  .btn{font-family:var(--mono);font-size:13px;letter-spacing:.03em;padding:13px 22px;border-radius:4px;transition:all .2s;}
+  .btn-primary{background:var(--accent);color:var(--paper);}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px);}
+
+  /* ---------- section frame ---------- */
+  section{padding:64px 0;}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:52px;border-bottom:1px solid var(--line);padding-bottom:18px;}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.05em;}
+  .sec-title{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);font-weight:600;letter-spacing:-.02em;}
+
+  /* ---------- projects ---------- */
+  .project{
+    display:grid;
+    grid-template-columns:88px 1fr;
+    gap:28px;
+    padding:44px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .project:last-child{border-bottom:none;}
+  .p-index{font-family:var(--serif);font-size:46px;font-weight:400;color:var(--line);line-height:1;font-feature-settings:"tnum";}
+  .p-body{min-width:0;}
+  .p-title{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px;}
+  .p-tag{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.02em;margin-bottom:24px;}
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin:0 0 24px;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .stat{flex:1 1 120px;padding:16px 18px;border-right:1px solid var(--line);background:var(--paper);}
+  .stat:last-child{border-right:none;}
+  .stat-num{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--accent);line-height:1.05;letter-spacing:-.02em;}
+  .stat-label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+  .p-desc{color:var(--ink-soft);max-width:680px;margin-bottom:22px;}
+  .p-desc + .p-desc{margin-top:-10px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--muted);background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:5px 10px;}
+  .p-links{display:flex;gap:22px;}
+  .p-links a{font-family:var(--mono);font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:7px;transition:color .2s;}
+  .p-links a:hover{color:var(--accent);}
+  .p-links a .arr{transition:transform .2s;}
+  .p-links a:hover .arr{transform:translate(3px,-3px);}
+  @media(max-width:640px){
+    .project{grid-template-columns:1fr;gap:14px;}
+    .p-index{font-size:34px;}
+    .stat{flex:1 1 100%;border-right:none;border-bottom:1px solid var(--line);}
+    .stat:last-child{border-bottom:none;}
+  }
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .skill-block{background:var(--paper);padding:24px 26px;}
+  .skill-block h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  .skill-block p{font-size:15.5px;color:var(--ink-soft);line-height:1.7;}
+  @media(max-width:640px){.skills-grid{grid-template-columns:1fr;}}
+  .sec-intro{font-size:18px;color:var(--ink-soft);max-width:720px;margin:-28px 0 36px;line-height:1.6;}
+  .sec-intro strong{color:var(--ink);font-weight:600;}
+  .skills-foot{margin-top:1px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:none;border-radius:0 0 6px 6px;overflow:hidden;}
+  .foot-block{background:var(--paper);padding:20px 26px;}
+  .foot-block h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  .foot-block p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;}
+  @media(max-width:640px){.skills-foot{grid-template-columns:1fr;}}
+
+  /* ---------- education ---------- */
+  .edu-row{display:grid;grid-template-columns:1fr auto;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .edu-row:last-child{border-bottom:none;}
+  .edu-school{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em;}
+  .edu-degree{color:var(--ink-soft);margin-top:4px;}
+  .edu-note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.02em;}
+  .edu-loc{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right;white-space:nowrap;}
+  @media(max-width:640px){.edu-row{grid-template-columns:1fr;}.edu-loc{text-align:left;}}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--ink);color:var(--paper);border-radius:10px;padding:56px 48px;margin:24px 0;}
+  .contact .eyebrow{color:#7FD4C8;}
+  .contact h2{font-family:var(--serif);font-size:clamp(30px,5vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin-bottom:28px;}
+  .contact h2 em{font-style:italic;font-weight:400;color:#7FD4C8;}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;}
+  .contact-links a{font-family:var(--mono);font-size:13.5px;border:1px solid rgba(246,243,236,.25);border-radius:4px;padding:13px 22px;transition:all .2s;}
+  .contact-links a:hover{background:var(--paper);color:var(--ink);transform:translateY(-2px);}
+  @media(max-width:640px){.contact{padding:40px 26px;}}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);margin-top:24px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em;}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .stagger>*{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  .stagger>*:nth-child(1){animation-delay:.05s;}
+  .stagger>*:nth-child(2){animation-delay:.18s;}
+  .stagger>*:nth-child(3){animation-delay:.31s;}
+  .stagger>*:nth-child(4){animation-delay:.44s;}
+  .stagger>*:nth-child(5){animation-delay:.57s;}
+  @media(prefers-reduced-motion:reduce){.reveal,.stagger>*{opacity:1!important;transform:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">Jonathan <span>Chen</span></a>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="https://github.com/jonathan-chen010" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="#contact" class="cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap stagger">
+    <div class="eyebrow">Data Scientist · Los Angeles, CA</div>
+    <h1>Building systems that <em>learn</em><br>from data at scale.</h1>
+    <p class="lede">MS in Applied Data Science at <strong>USC</strong>. I work at the intersection of <strong>distributed computing</strong>, <strong>recommendation systems</strong>, and <strong>large-scale machine learning</strong> — turning millions of records into models that hold up under real constraints.</p>
+    <div class="hero-meta">
+      <span class="pill">Python · SQL · PySpark</span>
+      <span class="pill">Distributed ML</span>
+      <span class="pill">Recommendation Systems</span>
+      <span class="pill">Deep Learning · NLP</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">View selected work →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Selected Work</h2>
+    </div>
+
+    <!-- Project 1 -->
+    <article class="project reveal">
+      <div class="p-index">01</div>
+      <div class="p-body">
+        <h3 class="p-title">Hybrid Recommender for Yelp Star Ratings</h3>
+        <div class="p-tag">Class competition · Python · PySpark · XGBoost</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">0.9788</div><div class="stat-label">Validation RMSE</div></div>
+          <div class="stat"><div class="stat-num">&lt; 0.98</div><div class="stat-label">Beat TA baseline</div></div>
+          <div class="stat"><div class="stat-num">78</div><div class="stat-label">Engineered features</div></div>
+          <div class="stat"><div class="stat-num">355s</div><div class="stat-label">End-to-end runtime</div></div>
+        </div>
+        <p class="p-desc">A production-grade recommender predicting user–business star ratings on the full Yelp dataset, combining item-based collaborative filtering with a tuned XGBoost regressor through an adaptive ensemble. CF weight grows as item neighborhoods densify (α = 0.15·n/(n+10)), defaulting to pure XGBoost on cold-start pairs.</p>
+        <p class="p-desc">Engineered 78 features across user, business, and interaction dimensions from six auxiliary JSON sources. Eliminated target leakage with leave-one-out per-user and per-business averages, and tuned XGBoost via a two-phase fit — early-stopping to find the optimal tree count, then a full retrain at that count.</p>
+        <div class="chips">
+          <span class="chip">Spark RDDs</span><span class="chip">Broadcast variables</span><span class="chip">Pearson CF</span><span class="chip">Gradient boosting</span><span class="chip">Feature engineering</span><span class="chip">Leakage prevention</span>
+        </div>
+        <div class="p-links">
+          <a href="https://github.com/jonathan-chen010/yelp-hybrid-recommender" target="_blank" rel="noopener">View code <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project reveal">
+      <div class="p-index">02</div>
+      <div class="p-body">
+        <h3 class="p-title">Waste Classification with Deep Transfer Learning</h3>
+        <div class="p-tag">Computer vision · Python · Keras · TensorFlow</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">9</div><div class="stat-label">Waste categories</div></div>
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">CNN backbones benchmarked</div></div>
+          <div class="stat"><div class="stat-num">100</div><div class="stat-label">Epochs / early stopping</div></div>
+        </div>
+        <p class="p-desc">A 9-class image classifier built on four pre-trained convolutional architectures — ResNet50, ResNet101, EfficientNetB0, and VGG16 — freezing the convolutional backbones as feature extractors and training custom fully-connected heads with ReLU activations, softmax output, and L2 regularization.</p>
+        <p class="p-desc">Combated overfitting on a limited training set with image augmentation (crops, zooms, rotations, flips, contrast shifts), batch normalization, and 20% dropout, then benchmarked all four backbones on precision, recall, F1, and AUC to identify the production-ready architecture.</p>
+        <div class="chips">
+          <span class="chip">Transfer learning</span><span class="chip">ResNet · EfficientNet · VGG</span><span class="chip">Data augmentation</span><span class="chip">OpenCV</span><span class="chip">Adam optimizer</span>
+        </div>
+        <div class="p-links">
+          <a href="https://github.com/jonathan-chen010/waste-classification-transfer-learning" target="_blank" rel="noopener">View code <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project reveal">
+      <div class="p-index">03</div>
+      <div class="p-body">
+        <h3 class="p-title">Streaming Algorithms for Real-Time Approximation</h3>
+        <div class="p-tag">Stream processing · Python · Scala · Spark Streaming</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">&lt; 0.5</div><div class="stat-label">Bloom filter FPR</div></div>
+          <div class="stat"><div class="stat-num">69,997</div><div class="stat-label">Bit filter array</div></div>
+          <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Live stream batches</div></div>
+        </div>
+        <p class="p-desc">Three classical streaming algorithms implemented from scratch in both Python and Scala for approximate query processing on simulated user streams: a Bloom filter for set-membership, a Flajolet–Martin sketch for cardinality estimation, and Reservoir Sampling for fixed-memory uniform sampling.</p>
+        <p class="p-desc">Designed custom hash families of the form f(x) = ((ax + b) mod p) mod m with prime moduli, and grouped Flajolet–Martin estimators into bands with median-of-means aggregation to keep cardinality error within bound. Reservoir Sampling held a 100-user sample from an unbounded stream with bit-exact, reproducible output.</p>
+        <div class="chips">
+          <span class="chip">Bloom filter</span><span class="chip">Flajolet–Martin</span><span class="chip">Reservoir sampling</span><span class="chip">Probabilistic data structures</span><span class="chip">Hash design</span>
+        </div>
+        <div class="p-links">
+          <a href="https://github.com/jonathan-chen010/streaming-algorithms" target="_blank" rel="noopener">View code <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="project reveal">
+      <div class="p-index">04</div>
+      <div class="p-body">
+        <h3 class="p-title">Memory-Efficient Clustering with the BFR Algorithm</h3>
+        <div class="p-tag">Unsupervised learning · Python · NumPy · scikit-learn</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">98%+</div><div class="stat-label">Clustering accuracy</div></div>
+          <div class="stat"><div class="stat-num">98.5%+</div><div class="stat-label">Discard-set coverage</div></div>
+          <div class="stat"><div class="stat-num">O(1)</div><div class="stat-label">Memory vs. dataset size</div></div>
+        </div>
+        <p class="p-desc">The Bradley–Fayyad–Reina algorithm implemented from scratch to cluster high-dimensional datasets that exceed available memory — processing data in 20% chunks while maintaining only compact summaries (N, SUM, SUMSQ) instead of raw points, for constant-memory clustering regardless of dataset size.</p>
+        <p class="p-desc">Coordinated three point sets — Discard, Compression, and Retained — using a Mahalanobis distance threshold of 2√d to assign incoming points and merge sub-clusters across chunks, with initial clusters bootstrapped via two-pass K-Means to extract outliers before final assignment.</p>
+        <div class="chips">
+          <span class="chip">BFR clustering</span><span class="chip">Mahalanobis distance</span><span class="chip">K-Means</span><span class="chip">Chunked processing</span><span class="chip">Constant memory</span>
+        </div>
+        <div class="p-links">
+          <a href="https://github.com/jonathan-chen010/bfr-clustering" target="_blank" rel="noopener">View code <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 5 -->
+    <article class="project reveal">
+      <div class="p-index">05</div>
+      <div class="p-body">
+        <h3 class="p-title">Predictive Maintenance on Imbalanced Sensor Data</h3>
+        <div class="p-tag">Applied ML · Python · scikit-learn · XGBoost</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">60K × 170</div><div class="stat-label">Rows × features</div></div>
+          <div class="stat"><div class="stat-num">~1.7%</div><div class="stat-label">Positive class</div></div>
+          <div class="stat"><div class="stat-num">In-fold</div><div class="stat-label">SMOTE (no leakage)</div></div>
+        </div>
+        <p class="p-desc">Tree-based classifiers — Random Forest and L1-penalized XGBoost — predicting component failures in heavy-truck air-pressure systems on the Scania APS dataset, with end-to-end preprocessing: missing-value imputation, correlation analysis, and feature ranking by coefficient of variation.</p>
+        <p class="p-desc">Tackled severe class imbalance by comparing uncompensated baselines against class-weighted Random Forests and SMOTE oversampling applied inside cross-validation folds to prevent leakage, evaluating with confusion matrices, ROC curves, AUC, and out-of-bag error.</p>
+        <div class="chips">
+          <span class="chip">Class imbalance</span><span class="chip">SMOTE</span><span class="chip">Random Forest</span><span class="chip">XGBoost</span><span class="chip">ROC / AUC</span><span class="chip">OOB error</span>
+        </div>
+        <div class="p-links">
+          <a href="https://github.com/jonathan-chen010/aps-failure-predictive-maintenance" target="_blank" rel="noopener">View code <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 6 -->
+    <article class="project reveal">
+      <div class="p-index">06</div>
+      <div class="p-body">
+        <h3 class="p-title">Relational Database Design &amp; SQL Analytics</h3>
+        <div class="p-tag">Database systems · MySQL · Spark SQL · SQL</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num">ER → 3NF</div><div class="stat-label">Normalized schema</div></div>
+          <div class="stat"><div class="stat-num">Spark SQL</div><div class="stat-label">Distributed querying</div></div>
+          <div class="stat"><div class="stat-num">4 joins</div><div class="stat-label">I/O cost analyzed</div></div>
+        </div>
+        <p class="p-desc">Designed a normalized relational schema (ER diagram → relational model) for a Hugging Face–style ML model repository tracking users, models, files, and download history, then authored complex analytical SQL — multi-table joins, correlated subqueries, GROUP BY / HAVING aggregations, and Common Table Expressions — to answer business questions such as top-downloaded files and cross-user access patterns.</p>
+        <p class="p-desc">Extended the work to distributed querying with Spark SQL over multi-source JSON, and modeled the I/O cost of four classical join algorithms (nested-loop, sort-merge, and partitioned hash) under fixed buffer constraints to reason about query-planner and cost-based optimization trade-offs.</p>
+        <div class="chips">
+          <span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">ER modeling</span><span class="chip">Normalization</span><span class="chip">CTEs</span><span class="chip">Spark SQL</span><span class="chip">Query optimization</span><span class="chip">Join algorithms</span>
+        </div>
+        <div class="p-links">
+          <a href="https://github.com/jonathan-chen010" target="_blank" rel="noopener">View code <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Toolkit</h2>
+    </div>
+    <p class="sec-intro reveal">I work across the full data lifecycle — from <strong>distributed data engineering</strong> and <strong>SQL database design</strong> through <strong>statistical modeling</strong>, <strong>machine learning</strong>, and <strong>deep learning</strong>, to <strong>evaluation</strong> and <strong>data storytelling</strong>. Grounded in five graduate courses at USC spanning data management, ML, and large-scale data mining.</p>
+    <div class="skills-grid reveal">
+      <div class="skill-block">
+        <h3>Languages</h3>
+        <p>Python · SQL · Scala · R · Bash</p>
+      </div>
+      <div class="skill-block">
+        <h3>Big Data &amp; Distributed Systems</h3>
+        <p>Apache Spark (PySpark, RDDs, Spark SQL, Streaming, GraphFrames) · Hadoop / HDFS · MapReduce · Distributed query execution · Partitioning &amp; shuffle optimization</p>
+      </div>
+      <div class="skill-block">
+        <h3>Machine Learning</h3>
+        <p>XGBoost · scikit-learn · Gradient boosting · Random forests · SVMs · Logistic regression · Regularization (Ridge / LASSO / Elastic Net) · Cross-validation · Hyperparameter tuning</p>
+      </div>
+      <div class="skill-block">
+        <h3>Deep Learning</h3>
+        <p>TensorFlow · Keras · PyTorch · CNNs (ResNet, EfficientNet, VGG) · RNNs &amp; LSTMs · Transfer learning · Autoencoders · Dropout &amp; batch normalization</p>
+      </div>
+      <div class="skill-block">
+        <h3>Recommendation &amp; Clustering</h3>
+        <p>Collaborative &amp; content-based filtering · Hybrid systems · K-Means &amp; hierarchical clustering · Spectral clustering · Class imbalance (SMOTE) · Feature engineering</p>
+      </div>
+      <div class="skill-block">
+        <h3>Data Mining Algorithms</h3>
+        <p>LSH &amp; min-hashing · A-Priori / SON · PageRank &amp; link analysis · Girvan–Newman · Bloom filter · Flajolet–Martin · Reservoir sampling · BFR clustering</p>
+      </div>
+      <div class="skill-block">
+        <h3>SQL, Databases &amp; Data Engineering</h3>
+        <p>Advanced SQL (joins, subqueries, CTEs, GROUP BY / HAVING) · MySQL · PostgreSQL · SQLite · Spark SQL · ER modeling &amp; normalization · Query optimization, indexing &amp; join algorithms · MongoDB &amp; NoSQL · ETL pipelines · Web scraping · REST APIs</p>
+      </div>
+      <div class="skill-block">
+        <h3>Statistics, NLP &amp; Experimentation</h3>
+        <p>Hypothesis testing · A/B testing · Bootstrap &amp; Monte Carlo · Statistical inference · Time-series analysis · NLP (sentiment, topic modeling) · PCA &amp; dimensionality reduction</p>
+      </div>
+    </div>
+    <div class="skills-foot reveal">
+      <div class="foot-block">
+        <h3>Cloud</h3>
+        <p>AWS · Google Cloud Platform · Microsoft Azure</p>
+      </div>
+      <div class="foot-block">
+        <h3>Visualization</h3>
+        <p>Tableau · Power BI · Matplotlib · Seaborn · Plotly</p>
+      </div>
+      <div class="foot-block">
+        <h3>Tools &amp; Practices</h3>
+        <p>Git / GitHub · Jupyter · VS Code · Reproducible research · Data stewardship</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Education</h2>
+    </div>
+    <div class="reveal">
+      <div class="edu-row">
+        <div>
+          <div class="edu-school">University of Southern California</div>
+          <div class="edu-degree">M.S. in Applied Data Science</div>
+          <div class="edu-note">Data Mining · Machine Learning · Database Systems · Analysis of Algorithms</div>
+        </div>
+        <div class="edu-loc">Los Angeles, CA</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-school">University of North Texas</div>
+          <div class="edu-degree">B.A. in Mathematics, <em>Cum Laude</em> · Teacher Certification</div>
+          <div class="edu-note">Differential Equations · Discrete Math · Abstract Algebra · Linear Algebra</div>
+        </div>
+        <div class="edu-loc">Denton, TX</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="eyebrow">Open to opportunities</div>
+      <h2>Let's build something that <em>scales</em>.</h2>
+      <div class="contact-links">
+        <a href="mailto:jonathan.chen010@gmail.com">Email ↗</a>
+        <a href="https://www.linkedin.com/in/jonathan-d-chen" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/jonathan-chen010" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Jonathan Chen</span>
+    <span>Built with care · Los Angeles, CA</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
